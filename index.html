@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eee8fc">
+<title>拾星日記 • Starlight Diary</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header>
+  <div class="brand"><div class="mark">✦</div><div><h1>拾星日記</h1><small>Starlight Diary</small></div></div>
+  <div class="top-right">
+    <div class="pill currency">✨ 星星 <b id="money">3,000</b></div>
+    <div class="pill energy">⚡ 體力 <b id="energy">100/100</b></div>
+    <div class="pill">🎨 名氣 <b id="rep">10</b></div>
+    <button class="mini" id="settings" aria-label="設定與存檔" title="設定與存檔">⚙️</button>
+  </div>
+</header>
+<main>
+  <section class="left">
+    <div class="panel">
+      <div class="scene" id="scene" role="button" tabindex="0" aria-label="與孩子互動">
+        <canvas id="room" width="960" height="600" aria-label="孩子坐在溫暖的小公寓中"></canvas>
+        <div class="weather"><span id="weatherIcon">☀️</span><div><div class="date" id="day">第 1 天</div><small id="weatherText">晴朗・春日</small></div></div>
+        <div class="clock"><small id="part">早晨</small><strong id="clock">08:00</strong></div>
+        <div class="scene-tip">♡ 點擊孩子互動</div>
+      </div>
+      <div class="dialog"><div class="dialog-head"><span class="name" id="childName">小星</span><span class="tag" id="relationship">有點陌生</span><span class="tag" id="expression" aria-live="polite">日常</span></div><p id="dialogue">「……我真的可以待在這裡嗎？」</p><button class="next" id="nextLine" aria-label="下一句">✦</button></div>
+    </div>
+    <div class="panel stats">
+      <div class="section-head"><h2>生活日記</h2><span class="subtle" id="stage">初次相遇</span></div>
+      <div class="meter-grid" id="meters"></div>
+      <div class="statusfoot"><span class="subtle" id="dayStatus">今日還有許多時間</span><div class="day-controls"><button class="small-btn" id="rest">☕ 小憩</button><button class="small-btn" id="sleep">🌙 結束今天</button></div></div>
+    </div>
+    <div class="panel logpanel"><div class="section-head"><h2>今日記事</h2><span class="subtle" id="saveState">已自動存檔</span></div><div id="log"></div></div>
+  </section>
+  <section class="right">
+    <nav class="actions" aria-label="遊戲功能">
+      <button class="nav active" data-tab="work"><span class="ico">🎨</span>委託</button>
+      <button class="nav" data-tab="shop"><span class="ico">🛍️</span>商店</button>
+      <button class="nav" data-tab="cook"><span class="ico">🍳</span>廚房</button>
+      <button class="nav" data-tab="care"><span class="ico">🫶</span>陪伴</button>
+      <button class="nav" data-tab="home"><span class="ico">🏡</span>小家</button>
+    </nav>
+    <div class="panel workspace" id="workspace"></div>
+    <div class="goal"><span class="star">✧</span><div><b id="goalTitle">第一個小小的家</b><div id="goalText">讓飽食與心情保持在 70 以上，慢慢贏得孩子的信任。</div></div></div>
+  </section>
+</main>
+<div class="footer">拾星日記 · 每顆星星，都能照亮一點生活。</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-inner" id="modalInner"></div></div>
+<input type="file" id="loadFile" accept=".json,application/json" hidden>
+<script src="main.js"></script>
+</body>
+</html>
